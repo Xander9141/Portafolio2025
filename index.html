@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramón Alexander Torres Rodríguez — Portafolio</title>
+  <meta name="description" content="Portafolio de Ramón Torres: Software Engineering, Prompt Engineering, Full-Stack, IA.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    /* ============================= */
+/* VARIABLES GLOBALES (modo oscuro por defecto) */
+/* ============================= */
+:root{
+  --bg: #0b0e14;           /* color de fondo principal */
+  --card: #121723;         /* fondo de las tarjetas/item */
+  --muted: #94a3b8;        /* gris para textos secundarios */
+  --text: #e5e7eb;         /* color de texto principal */
+  --brand: #68d391;        /* verde menta (acento) */
+  --brand-2:#60a5fa;       /* azul acento */
+  --ring: rgba(104, 211, 145, .35); /* borde/acento */
+  --shadow: 0 10px 30px rgba(0,0,0,.35); /* sombra global */
+  --radius: 16px;          /* radio de borde redondeado */
+  --maxw: 1100px;          /* ancho máximo del contenido */
+}
+
+/* ============================= */
+/* VARIABLES PARA MODO CLARO */
+/* ============================= */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f7fafc; 
+    --card:#ffffff; 
+    --text:#0f172a; 
+    --muted:#475569; 
+    --ring:rgba(96,165,250,.35); 
+    --shadow:0 8px 24px rgba(15,23,42,.08);
+  }
+}
+
+/* ============================= */
+/* ESTILOS GENERALES */
+/* ============================= */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(96,165,250,.08), transparent 60%),
+              radial-gradient(900px 600px at 0% 0%, rgba(104,211,145,.10), transparent 50%),
+              var(--bg);
+  color:var(--text);
+}
+a{color:inherit; text-decoration:none}
+.container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(180%) blur(8px);
+  background: linear-gradient(to bottom, rgba(10,12,18,.85), rgba(10,12,18,.55));
+  border-bottom:1px solid rgba(148,163,184,.12);
+}
+header .wrap{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+.brand{display:flex; gap:10px; align-items:center}
+.logo{
+  width:34px; height:34px; border-radius:10px;
+  display:grid; place-items:center; font-weight:800; color:#0b0e14;
+  background: conic-gradient(from 180deg at 50% 50%, var(--brand) 0 40%, var(--brand-2) 40% 80%, #fbbf24 80% 100%);
+  box-shadow: var(--shadow);
+}
+nav a{opacity:.85; margin-left:18px; padding:8px 10px; border-radius:10px}
+nav a:hover{background:rgba(148,163,184,.12)}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 14px;
+  border-radius:12px; font-weight:600;
+  border:1px solid rgba(148,163,184,.18);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  box-shadow: var(--shadow);
+}
+.btn:hover{border-color: rgba(104,211,145,.35)}
+.ghost{background:transparent; box-shadow:none}
+#themeToggle{cursor:pointer}
+
+/* ============================= */
+/* HERO */
+/* ============================= */
+.hero{padding:64px 0 24px}
+.hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:26px}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr} }
+.badge{
+  display:inline-flex; gap:8px; align-items:center; padding:6px 10px;
+  border-radius:999px; font-size:12px; color:var(--muted);
+  border:1px dashed rgba(148,163,184,.3);
+}
+h1{font-size:clamp(28px, 3.2vw, 44px); line-height:1.15; margin:14px 0 10px}
+.subtitle{color:var(--muted); margin:0 0 22px}
+.tagrow{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 26px}
+.tag{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(148,163,184,.18); color:var(--muted)}
+
+/* ============================= */
+/* TARJETAS */
+/* ============================= */
+.card{
+  border:1px solid rgba(148,163,184,.12); border-radius:var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  box-shadow:var(--shadow);
+}
+.card.pad{padding:18px}
+.item{
+  padding:16px; border:1px solid rgba(148,163,184,.12); border-radius:14px;
+  background:var(--card);
+}
+.item h3{margin:.2rem 0 .4rem; font-size:16px}
+.item p{margin:.2rem 0; color:var(--muted)}
+
+/* ============================= */
+/* NUEVO: RESUMEN RÁPIDO CON FOTO */
+/* ============================= */
+.resumen-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.resumen-foto img {
+  width: 100%;
+  max-width: 110px;
+  border-radius: 50%; /* foto circular */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  border: 3px solid var(--brand);
+}
+.resumen-texto ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.resumen-texto li {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+@media (max-width:700px){
+  .resumen-grid{grid-template-columns:1fr; text-align:center}
+  .resumen-foto{margin-bottom:15px}
+}
+
+/* ============================= */
+/* META & PILLS */
+/* ============================= */
+.meta{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+.pill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,.18);
+  color: var(--muted);
+  background-color: #f0f0f0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.pill:hover {
+  background-color: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+/* ============================= */
+/* TIMELINE */
+/* ============================= */
+.timeline{position:relative; padding-left:16px}
+.timeline:before{
+  content:""; position:absolute; left:6px; top:0; bottom:0;
+  width:2px; background:linear-gradient(#67e8f9,#60a5fa);
+}
+.timeline .entry{position:relative; margin:14px 0 0 10px}
+.timeline .entry:before{
+  content:""; position:absolute; left:-14px; top:6px; width:10px; height:10px;
+  border-radius:50%; background:var(--brand);
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+footer{padding:36px 0 60px; color:var(--muted)}
+.small{font-size:13px}
+
+/* ============================= */
+/* ANIMACIONES */
+/* ============================= */
+.fade-in{opacity:0; transform:translateY(8px); animation:fade .7s ease forwards}
+@keyframes fade{to{opacity:1; transform:none}}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="container wrap">
+    <div class="brand">
+      <div class="logo">RT</div>
+      <div>
+        <strong>Ramón A. Torres</strong><br>
+        <span class="small">Software Engineering • Prompt Engineering • Full-Stack</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#skills">Skills</a>
+      <a href="#contacto" class="btn ghost">Contacto</a>
+      <button id="themeToggle" class="btn" aria-label="Cambiar tema">🌓</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="fade-in" style="animation-delay:.1s">
+        <span class="badge">🚀 Nunca paro de aprender</span>
+        <h1>Desarrollador en crecimiento rápido, enfocado en IA, backend y productos útiles.</h1>
+        <p class="subtitle">
+          Soy **autodidacta** y práctico. Construyo aplicaciones simples y efectivas,
+          documento lo que hago y mejoro cada semana. Hoy trabajo con <b>Python, PHP, JavaScript</b>, bases de datos SQL,
+          y herramientas de IA para acelerar y elevar la calidad del desarrollo.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Python</span>
+          <span class="tag">PHP</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Flask</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Git</span>
+          <span class="tag">APIs</span>
+          <span class="tag">IA: ChatGPT, Claude, DeepSeek</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+          <a class="btn" href="https://www.linkedin.com/in/ramon-torres-desarrollador/" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+          <a class="btn" href="https://github.com/xander9141" target="_blank" rel="noreferrer">💻 GitHub</a>
+          <a class="btn ghost" href="#contacto">📨 Contáctame</a>
+        </div>
+      </div>
+      <div class="card pad fade-in" style="animation-delay:.2s">
+  <h3 style="margin-top:0">Resumen rápido</h3>
+
+  <div class="resumen-grid">
+    <!-- Foto -->
+    <div class="resumen-foto">
+      <img src="img/foto.png" alt="Foto de Ramón Torres">
+    </div>
+
+    <!-- Texto -->
+    <div class="resumen-texto">
+      <ul style="margin:10px 0 0 18px">
+        <li>Ingeniero de Prompts (freelance) en Outlier.org (2024–Actualidad)</li>
+        <li>Práctica profesional en Akkuarios (08/2024): migración C#/.NET → PHP Web</li>
+        <li>Dev Full-Stack (Energiza, 01–06/2024): plataforma web para farmacias (PHP + MySQL)</li>
+        <li>Proyectos con Flask + OpenAI (chatbots en español) y visualizaciones</li>
+      </ul>
+
+      <div class="meta" style="margin-top:10px">
+        <span class="pill">Autogestión</span>
+        <span class="pill">Metodologías agiles</span>
+        <span class="pill">Doc. técnica</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="section-title"><h2>Proyectos destacados</h2><span class="pill">IA • Backend • Web</span></div>
+    <div class="grid cols-3">
+      <article class="item fade-in" style="animation-delay:.05s">
+        <h3>Chatbot </h3>
+        <p>Asistente en español para consultas frecuentes. Con prompts ajustados y contexto controlado.</p>
+        <div class="meta">
+          <span class="pill">Dialogflow</span>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn ghost" href="#" onclick="alert('Enlaza tu repo de GitHub aquí');return false;">Low-Code</a>
+          <a class="btn ghost" href="#" onclick="alert('Enlaza tu demo aquí');return false;">Demo</a>
+        </div>
+      </article>
+
+      <article class="item fade-in" style="animation-delay:.1s">
+        <h3>Plataforma Farmacias (Energiza)</h3>
+        <p>App web para centralizar medicamentos en OTEC: formularios, validación y CRUD robusto.</p>
+        <div class="meta">
+          <span class="pill">PHP</span><span class="pill">MySQL</span><span class="pill">Bootstrap</span>
+        </div>
+        <div style="margin-top:10px"><span class="small" style="color:var(--muted)">Proyecto por encargo (privado)</span></div>
+      </article>
+
+      <article class="item fade-in" style="animation-delay:.15s">
+        <h3>Migración Layla (Akkuarios)</h3>
+        <p>Port de componentes C#/.NET → PHP, scripts JS de negocio, documentación y diseño de BD.</p>
+        <div class="meta">
+          <span class="pill">C#/.NET</span><span class="pill">PHP</span><span class="pill">JS</span><span class="pill">SQL</span>
+        </div>
+        <div style="margin-top:10px"><span class="small" style="color:var(--muted)">Optimización con IA: −25% tiempo</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="section-title"><h2>Experiencia</h2><span class="pill">Historial</span></div>
+    <div class="timeline">
+      <div class="entry card pad fade-in">
+        <strong>Ingeniero de Prompts IA — Outlier.org</strong> <span class="small" style="color:var(--muted)">07/2024 – Actualidad · Remoto</span>
+        <p>Evaluación y afinado de prompts en español para LLMs, análisis de calidad y sesgos, reportes y mejoras continuas.</p>
+        <div class="meta">
+          <span class="pill">Prompt Engineering</span><span class="pill">ChatGPT · Claude · DeepSeek</span>
+        </div>
+      </div>
+
+      <div class="entry card pad fade-in">
+        <strong>Desarrollador Full-Stack — Energiza</strong> <span class="small" style="color:var(--muted)">01/2024 – 06/2024 · Santiago</span>
+        <ul style="margin:8px 0 0 18px">
+          <li>Definí stack (PHP + MySQL) y desarrollé módulos clave (formularios, CRUD, validaciones).</li>
+          <li>Propuesta de mejoras continuas: arquitectura, DX y UX; documentación de decisiones técnicas.</li>
+          <li>Coordinación de entregables y validaciones con usuarios clave.</li>
+        </ul>
+        <div class="meta"><span class="pill">PHP</span><span class="pill">MySQL</span><span class="pill">Git</span></div>
+      </div>
+
+      <div class="entry card pad fade-in">
+        <strong>Práctica Profesional — Akkuarios</strong> <span class="small" style="color:var(--muted)">08/2024 · Santiago</span>
+        <ul style="margin:8px 0 0 18px">
+          <li>Migración de componentes C#/.NET a PHP web (sistema contable “Layla”).</li>
+          <li>Diseño de base de datos, creación de scripts JS de lógica y documentación técnica integral.</li>
+          <li>Uso de IA para acelerar análisis y refactor (−25% tiempo); participación en ceremonias ágiles.</li>
+        </ul>
+        <div class="meta"><span class="pill">C#/.NET · EF (conceptos)</span><span class="pill">PHP</span><span class="pill">JavaScript</span><span class="pill">SQL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-title"><h2>Habilidades y herramientas</h2><span class="pill">Lo que uso</span></div>
+    <div class="grid cols-2">
+      <div class="item">
+        <h3>Lenguajes & Backend</h3>
+        <p>Python (Django), PHP (CodeIgniter), JavaScript (Node básico), SQL. Diseño de APIs, autenticación básica, validación, logging.</p>
+        <div class="meta">
+          <span class="pill">Flask</span><span class="pill">FastAPI (básico)</span><span class="pill">REST</span>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Front & Datos</h3>
+        <p>HTML/CSS, Bootstrap/Tailwind básico, formularios y CRUD. Visualización simple y reportes.</p>
+        <div class="meta"><span class="pill">Bootstrap</span><span class="pill">Charts (básico)</span></div>
+      </div>
+      <div class="item">
+        <h3>Bases de datos</h3>
+        <p>MySQL, SQL Server, Oracle, diseño de esquemas, índices básicos y migraciones.</p>
+        <div class="meta"><span class="pill">MySQL</span><span class="pill">SQL</span><span class="pill">Oracle</span></div>
+      </div>
+      <div class="item">
+        <h3>IA Tools</h3>
+        <p>Uso diario para investigación, refactor y pruebas:</p>
+        <div class="meta">
+          <span class="pill">ChatGPT</span><span class="pill">Claude</span><span class="pill">DeepSeek</span><span class="pill">Llama 3.5 (conceptos)</span><span class="pill">Geminis</span>
+        </div>
+      </div>
+      <div class="item">
+        <h3>Colaboración</h3>
+        <p>Git/GitHub, issues y PRs; Kanban; documentación clara y mantenible.</p>
+        <div class="meta"><span class="pill">Git</span><span class="pill">Markdown</span><span class="pill">Kanban</span></div>
+      </div>
+      <div class="item">
+        <h3>Aprendizaje continuo</h3>
+        <p>Cursores de GCP, fundamentos de nubes, prácticas seguras y testing básico.</p>
+        <div class="meta"><span class="pill">GCP (fundamentos)</span><span class="pill">Testing básico</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section id="certs">
+    <div class="section-title"><h2>Certificaciones & cursos</h2><span class="pill">Selección</span></div>
+    <div class="grid cols-3">
+      <div class="item">
+        <h3>Prompt Engineering for Devs</h3>
+        <p class="small">Platzi</p>
+      </div>
+      <div class="item">
+        <h3>Gestión de Proyectos</h3>
+        <p class="small">Google - Cursera</p>
+      </div>
+      <div class="item">
+        <h3>Introducción a Google Cloud</h3>
+        <p class="small">Google Cloud Skills Boost</p>
+      </div>
+      <div class="item">
+        <h3>fundamentos de Product Owner</h3>
+        <p class="small">Sence - Talento digital</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-title"><h2>Contacto</h2><span class="pill">Hablemos</span></div>
+    <div class="card pad">
+      <p style="margin:0 0 10px">
+        ¿Tienes una oportunidad o proyecto interesante? Estoy abierto a roles junior de backend/full-stack con enfoque en IA.
+      </p>
+      <div class="grid cols-2">
+        <div class="item">
+          <h3>Correo</h3>
+          <p><a href="mailto:ramontorres91.00@gmail.com">ramontorres91.00@gmail.com</a></p>
+        </div>
+        <div class="item">
+          <h3>Enlaces</h3>
+          <p>
+            <a href="https://www.linkedin.com/in/ramon-torres-desarrollador/" target="_blank" rel="noreferrer">LinkedIn</a> ·
+            <a href="https://github.com/xander9141" target="_blank" rel="noreferrer">GitHub</a>
+          </p>
+        </div>
+      </div>
+      <form class="grid cols-2" onsubmit="sendMsg(event)" style="margin-top:10px">
+        <input required class="item" name="name" placeholder="Tu nombre" />
+        <input required class="item" type="email" name="email" placeholder="Tu correo" />
+        <textarea required class="item" name="msg" placeholder="Cuéntame sobre tu proyecto" rows="4" style="grid-column:1/-1"></textarea>
+        <button class="btn" type="submit">Enviar mensaje</button>
+        <small class="small" style="color:var(--muted)">* El formulario es de demostración (muestra un alert). Conéctalo a Formspree/EmailJS o tu backend.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div class="card pad">
+    <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <span class="small">© <span id="year"></span> Ramón Alexander Torres Rodríguez</span>
+      <span class="small">Hecho con HTML + CSS + JS • Deploy en GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // año
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // tema
+  const toggle = document.getElementById('themeToggle');
+  const key = 'rt-theme';
+  const saved = localStorage.getItem(key);
+  if (saved) document.documentElement.dataset.theme = saved;
+
+  toggle.addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem(key, next);
+  });
+
+  // aplica tema al CSS vars
+  const applyTheme = () => {
+    const t = document.documentElement.dataset.theme;
+    if(!t) return; // usa prefers-color-scheme
+    if(t === 'light'){
+      document.documentElement.style.setProperty('--bg','#f7fafc');
+      document.documentElement.style.setProperty('--card','#ffffff');
+      document.documentElement.style.setProperty('--text','#0f172a');
+      document.documentElement.style.setProperty('--muted','#475569');
+      document.documentElement.style.setProperty('--ring','rgba(96,165,250,.35)');
+      document.documentElement.style.setProperty('--shadow','0 8px 24px rgba(15,23,42,.08)');
+    }else{
+      document.documentElement.style.setProperty('--bg','#0b0e14');
+      document.documentElement.style.setProperty('--card','#121723');
+      document.documentElement.style.setProperty('--text','#e5e7eb');
+      document.documentElement.style.setProperty('--muted','#94a3b8');
+      document.documentElement.style.setProperty('--ring','rgba(104,211,145,.35)');
+      document.documentElement.style.setProperty('--shadow','0 10px 30px rgba(0,0,0,.35)');
+    }
+  };
+  applyTheme();
+  const obs = new MutationObserver(applyTheme);
+  obs.observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+
+  // formulario demo
+  function sendMsg(e){
+    e.preventDefault();
+    const f = new FormData(e.target);
+    alert(`¡Gracias, ${f.get('name')}! Pronto te responderé a ${f.get('email')}.\n\nMensaje:\n${f.get('msg')}\n\n(Conecta este form a Formspree/EmailJS o un backend propio).`);
+    e.target.reset();
+  }
+
+  // animaciones on scroll
+  const els = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        en.target.style.animationPlayState='running';
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.1});
+  els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
